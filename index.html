@@ -468,7 +468,7 @@
                 </div>
                 <input 
                   type="range" 
-                  min="30000" 
+                  min="60000" 
                   max="250000" 
                   step="5000"
                   value="80000"
@@ -477,8 +477,8 @@
                   oninput="updateCalculatorValues()"
                 />
                 <div class="flex justify-between text-[9px] text-gray-400 font-mono">
-                  <span>R$ 30 mil</span>
-                  <span>R$ 140 mil</span>
+                  <span>R$ 60 mil</span>
+                  <span>R$ 155 mil</span>
                   <span>R$ 250 mil</span>
                 </div>
               </div>
@@ -505,7 +505,7 @@
 
                 <div class="space-y-1">
                   <label class="block text-[10px] font-semibold text-gray-600 uppercase tracking-wider">
-                    LANCE / ENTRADA
+                    LANCE / ENTRADA (MÁX 30%)
                   </label>
                   <input 
                     type="text"
@@ -532,7 +532,7 @@
                   Recomendado
                 </div>
                 <div>
-                  <span class="text-[9px] font-mono font-bold text-amber-900 tracking-wider block mb-0.5">CONSÓRCIO AILSON</span>
+                  <span class="text-[9px] font-mono font-bold text-amber-900 tracking-wider block mb-0.5">CONSÓRCIO</span>
                   <div class="text-[11px] text-gray-500">Parcela Mensal:</div>
                   <div id="result-consorcio-monthly" class="text-base font-bold text-amber-955 font-mono mb-2">
                     R$ 1.560,00
@@ -654,29 +654,16 @@
                 />
               </div>
 
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-[10px] font-semibold text-gray-600 uppercase tracking-wider mb-1">
-                    Profissão / Cargo
-                  </label>
-                  <input 
-                    type="text" 
-                    id="form-company"
-                    placeholder="Ex: Engenheiro"
-                    class="w-full bg-[#F7F8FA] border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-800 focus:outline-none focus:border-[#D2A03E]/60 transition-colors"
-                  />
-                </div>
-                <div>
-                  <label class="block text-[10px] font-semibold text-gray-600 uppercase tracking-wider mb-1">
-                    Seu E-mail
-                  </label>
-                  <input 
-                    type="email" 
-                    id="form-email"
-                    placeholder="Ex: seu@email.com"
-                    class="w-full bg-[#F7F8FA] border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-800 focus:outline-none focus:border-[#D2A03E]/60 transition-colors"
-                  />
-                </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-gray-600 uppercase tracking-wider mb-1">
+                  Seu E-mail
+                </label>
+                <input 
+                  type="email" 
+                  id="form-email"
+                  placeholder="Ex: seu@email.com"
+                  class="w-full bg-[#F7F8FA] border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-800 focus:outline-none focus:border-[#D2A03E]/60 transition-colors"
+                />
               </div>
 
               <div>
@@ -766,7 +753,7 @@
       let copied = false;
       let qrCopied = false;
       let showQr = false;
-      const currentUrl = window.location.href.includes('about:blank') || !window.location.href ? 'https://www.ailsonlino.com.br' : window.location.href;
+      const currentUrl = 'https://adrianobigfilmes-dot.github.io/ailsonlino/';
       
       // Initialize Lucide Icons & Setup Current URL QR Code img
       document.addEventListener("DOMContentLoaded", function() {
@@ -866,7 +853,7 @@
           'TITLE:Especialista em Consórcios & Planejamento Veicular',
           'TEL;TYPE=CELL;TYPE=PREF;TYPE=VOICE:+557199850986',
           'EMAIL;TYPE=PREF,INTERNET:carroseconsorcios@gmail.com',
-          'URL:https://www.ailsonlino.com.br',
+          'URL:https://www.carroseconsorcios.com.br/',
           'X-SOCIALPROFILE;type=instagram:https://www.instagram.com/ailsonlino/',
           'NOTE:Conquiste seu carro novo ou seminovo com taxas justas e sem juros. Consultoria personalizada para parcelas ideais e contemplação ágil.',
           'END:VCARD'
@@ -908,8 +895,33 @@
       }
 
       function selectServiceAndNavigate(title) {
+        let selectValue = "Dúvidas Gerais / Outros Temas";
+        let messageText = "";
+
+        if (title === 'Automóveis Novos & Seminovos') {
+          selectValue = "Consórcio de Carros (Novos & Seminovos)";
+          messageText = "Olá Ailson, assisti aos detalhes do plano de Automóveis Novos & Seminovos e gostaria de solicitar uma simulação de parcelas e entender os lances para conquistar o meu veículo.";
+        } else if (title === 'Caminhões & Frotas Comerciais') {
+          selectValue = "Consórcio de Caminhões, Vans & Frotas";
+          messageText = "Olá Ailson, gostaria de obter mais informações sobre o Consórcio de Caminhões, Vans & Frotas para renovação ou aquisição comercial das mínhas frotas de veículos.";
+        } else if (title === 'Contemplação Ágil (Lances)') {
+          selectValue = "Planejamento de Contemplação Rápida";
+          messageText = "Olá Ailson, tenho total interesse no Planejamento de Contemplação Rápida. Gostaria de realizar estudos analíticos e planejar lances estratégicos (curto/médio prazo) para contemplação.";
+        } else if (title === 'Consórcio & Alavancagem Patrimonial (Investimentos)') {
+          selectValue = "Consórcio & Alavancagem Patrimonial";
+          messageText = "Olá Ailson, estou interessado no planejamento de Consórcio focado em Alavancagem Patrimoninal e Investimentos. Como posso alavancar meu capital de forma segura e estratégica?";
+        }
+
         const select = document.getElementById('form-service');
-        select.value = title;
+        if (select) {
+          select.value = selectValue;
+        }
+
+        const messageInput = document.getElementById('form-message');
+        if (messageInput) {
+          messageInput.value = messageText;
+        }
+
         switchTab('contato');
       }
 
@@ -923,8 +935,9 @@
         }
         let numeric = Number(value);
         let creditValue = Number(document.getElementById('calc-credit-slider').value);
-        if (numeric > creditValue) {
-          numeric = creditValue;
+        let maxDown = creditValue * 0.3;
+        if (numeric > maxDown) {
+          numeric = Math.floor(maxDown);
         }
         input.value = numeric;
         updateCalculatorValues();
@@ -940,7 +953,14 @@
         const creditValue = Number(document.getElementById('calc-credit-slider').value);
         const term = Number(document.getElementById('calc-term-select').value);
         const rawDown = document.getElementById('calc-downpayment-input').value;
-        const downPayment = rawDown === '' ? 0 : Number(rawDown);
+        let downPayment = rawDown === '' ? 0 : Number(rawDown);
+
+        // Cap downPayment at 30% of creditValue
+        const maxDown = creditValue * 0.3;
+        if (downPayment > maxDown) {
+          downPayment = Math.floor(maxDown);
+          document.getElementById('calc-downpayment-input').value = downPayment;
+        }
 
         // Update Slider label
         document.getElementById('label-credit-val').textContent = 'R$ ' + creditValue.toLocaleString('pt-BR');
@@ -948,7 +968,7 @@
         // 1. Consórcio calculation
         const totalFeesRate = 17.0; // 15% Admin Fee + 2% Reserve
         const totalConsorcioCost = creditValue * 1.17;
-        const consorcioMonthly = totalConsorcioCost / term;
+        const consorcioMonthly = (totalConsorcioCost - downPayment) / term;
 
         document.getElementById('result-consorcio-monthly').textContent = 'R$ ' + formatBRL(consorcioMonthly);
         document.getElementById('result-consorcio-total').textContent = 'R$ ' + totalConsorcioCost.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
@@ -1011,16 +1031,14 @@
         event.preventDefault();
         
         const formName = document.getElementById('form-name').value;
-        const formCompany = document.getElementById('form-company').value;
         const formEmail = document.getElementById('form-email').value;
         const formService = document.getElementById('form-service').value;
         const formMessage = document.getElementById('form-message').value;
 
-        const companyText = formCompany ? formCompany : 'Não informado';
         const emailText = formEmail ? formEmail : 'Não informado';
         const messageText = formMessage ? formMessage : 'Sem mensagem adicional.';
 
-        const baseMessageText = `Olá Ailson Lino, acessei seu cartão digital e gostaria de solicitar uma consulta.\n\n*Dados de contato:*\n• *Nome:* ${formName}\n• *Profissão / Empresa:* ${companyText}\n• *E-mail:* ${emailText}\n• *Interesse em:* ${formService}\n\n*Mensagem:* ${messageText}`;
+        const baseMessageText = `Olá Ailson Lino, acessei seu cartão digital e gostaria de solicitar uma consulta.\n\n*Dados de contato:*\n• *Nome:* ${formName}\n• *E-mail:* ${emailText}\n• *Interesse em:* ${formService}\n\n*Mensagem:* ${messageText}`;
         
         const whatsappUrl = `https://wa.me/557199850986?text=${encodeURIComponent(baseMessageText)}`;
         window.open(whatsappUrl, '_blank');

@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ailson Lino - Cartão Digital Interativo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Space Grotesk", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            }
+          }
+        }
+      }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+      .luxury-glass-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafe 100%);
+        border: 3px solid rgba(210, 160, 62, 0.55);
+        box-shadow: 
+          0 40px 100px -25px rgba(10, 11, 14, 0.16),
+          0 15px 40px -10px rgba(210, 160, 62, 0.12),
+          inset 0 1.5px 0 0 rgba(255, 255, 255, 0.955),
+          inset 0 -1.5px 0 0 rgba(255, 255, 255, 0.5);
+      }
+
+      .luxury-glass-btn {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(245, 246, 252, 0.8) 100%);
+        border: 1px solid rgba(210, 160, 62, 0.2);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .luxury-glass-btn:hover {
+        background: linear-gradient(135deg, rgba(210, 160, 62, 0.08) 0%, rgba(255, 255, 255, 0.9) 100%);
+        border-color: rgba(210, 160, 62, 0.6);
+        box-shadow: 
+          0 12px 30px -10px rgba(210, 160, 62, 0.15),
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+        transform: translateY(-2px);
+      }
+
+      .luxury-primary-btn {
+        background: linear-gradient(135deg, #D2A03E 0%, #9F7323 100%);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 
+          0 10px 25px -5px rgba(210, 160, 62, 0.25),
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .luxury-primary-btn:hover {
+        background: linear-gradient(135deg, #E5B24E 0%, #B28431 100%);
+        box-shadow: 
+          0 15px 35px -5px rgba(210, 160, 62, 0.45),
+          inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+      }
+
+      .luxury-primary-btn:active {
+        transform: scale(0.98);
+      }
+
+      .fade-in {
+        animation: fadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .tab-pane {
+        display: none !important;
+      }
+      .tab-pane.active {
+        display: flex !important;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen py-8 px-4 flex flex-col items-center justify-center relative overflow-x-hidden select-none bg-[#F3F4F7] text-[#1E202B] font-sans antialiased">
+    <!-- Background image -->
+    <img 
+      src="img.webp" 
+      alt="Luxury Car Background" 
+      class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none z-0 filter blur-[0.5px] saturate-110 brightness-[0.9]"
+      referrerpolicy="no-referrer"
+      id="bg-luxury-car"
+    />
+
+    <!-- Luxury Gold and Metallic Fog Atmosphere Highlights -->
+    <div class="absolute top-[-10%] left-[-10%] w-[350px] h-[350px] rounded-full bg-[#D2A03E]/12 blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[450px] h-[450px] rounded-full bg-white/65 blur-[130px] pointer-events-none"></div>
+    <div class="absolute top-[40%] right-[-15%] w-[250px] h-[250px] rounded-full bg-[#D2A03E]/5 blur-[100px] pointer-events-none"></div>
+    
+    <!-- Grid Pattern Overlay -->
+    <div class="absolute inset-0 bg-[radial-gradient(rgba(210,160,62,0.03)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none z-0"></div>
+
+    <!-- Main Container Card Wrapper -->
+    <div class="w-full max-w-[420px] relative z-10 flex flex-col items-center px-1" id="card-wrapper">
+      
+      <!-- Upper Floating Quick Actions Bar -->
+      <div class="w-full flex justify-end gap-2 mb-3" id="quick-actions-bar">
+        <button 
+          id="qr-toggle-btn"
+          class="w-10 h-10 rounded-full flex items-center justify-center luxury-glass-btn text-gray-700 hover:text-[#9F7323]"
+          title="Compartilhar via QR Code"
+        >
+          <i data-lucide="qr-code" class="w-4 h-4 text-[#D2A03E]"></i>
+        </button>
+        
+        <button 
+          id="copy-link-btn"
+          class="w-10 h-10 rounded-full flex items-center justify-center luxury-glass-btn text-gray-700 hover:text-[#9F7323] relative"
+          title="Copiar Link do Cartão"
+        >
+          <i id="copy-icon" data-lucide="share-2" class="w-4 h-4 text-[#D2A03E]"></i>
+          
+          <!-- Custom toast feedback -->
+          <span 
+            id="copied-toast"
+            class="absolute bottom-12 right-0 bg-[#16171D] text-[10px] text-white px-3 py-1.5 rounded-lg whitespace-nowrap border border-[#D2A03E]/35 shadow-xl transition-all duration-200 pointer-events-none opacity-0 scale-95 translate-y-2"
+          >
+            Link copiado!
+          </span>
+        </button>
+      </div>
+
+      <!-- QR Code Panel Dropdown -->
+      <div 
+        id="qr-panel"
+        class="w-full overflow-hidden bg-white/95 border border-[#D2A03E]/30 rounded-2xl p-6 mb-4 backdrop-blur-md flex flex-col items-center text-center shadow-lg hidden"
+      >
+        <h3 class="text-amber-950 font-display text-sm font-semibold mb-2">Compartilhe meu Cartão</h3>
+        <p class="text-gray-600 text-xs px-2 mb-4">
+          Abra a câmera do seu celular para escanear e salvar os meus dados diretamente.
+        </p>
+        
+        <div class="bg-[#F8F9FB] p-3 rounded-xl mb-4 shadow-sm border border-[#D2A03E]/20">
+          <img 
+            id="qr-img"
+            src="" 
+            alt="QR Code Ailson Lino" 
+            class="w-40 h-40"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+
+        <div class="flex gap-2 w-full">
+          <button 
+            id="qr-copy-btn"
+            class="flex-1 luxury-glass-btn rounded-lg py-2.5 text-xs font-semibold text-gray-800 hover:text-[#D2A03E] flex items-center justify-center gap-1.5"
+          >
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span id="qr-copy-text">Copiar URL</span>
+          </button>
+          <button 
+            id="qr-close-btn"
+            class="luxury-glass-btn rounded-lg px-4 py-2.5 text-xs text-gray-500 hover:text-gray-850"
+          >
+            Fechar
+          </button>
+        </div>
+      </div>
+
+      <!-- MAIN LUXURIOUS GLASS CARD -->
+      <main 
+        class="w-full luxury-glass-card rounded-[2rem] p-6 md:p-8 flex flex-col items-center relative overflow-hidden shadow-2xl border border-[#D2A03E]/20"
+        id="main-glass-card"
+      >
+        <!-- Top golden subtle ambient light line -->
+        <div class="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#D2A03E]/40 to-transparent pointer-events-none"></div>
+
+        <!-- PROFILE SECTION -->
+        <section class="flex flex-col items-center text-center w-full mb-6" id="profile-section">
+          <div class="relative mb-4 group" id="photo-container">
+            <!-- Profile Photo with gold border and shadow -->
+            <div class="w-[140px] h-[140px] rounded-full border-[3px] border-[#D2A03E] bg-white overflow-hidden p-0 relative z-10 flex items-center justify-center shadow-[0_8px_24px_rgba(210,160,62,0.25),0_4px_10px_rgba(0,0,0,0.12)]">
+              <img 
+                src="foto.png" 
+                alt="Ailson Lino" 
+                onerror="this.src='foto.png'"
+                class="w-full h-full object-cover"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            
+            <!-- Verified Check Badge -->
+            <div 
+              class="absolute bottom-1.5 right-1.5 w-8 h-8 bg-white rounded-full flex items-center justify-center border-2 border-[#D2A03E] z-20 shadow-md"
+              title="Especialista Credenciado"
+            >
+              <i data-lucide="shield-check" class="w-4 h-4 text-[#D2A03E]"></i>
+            </div>
+          </div>
+
+          <!-- Title / Name with gold gradient -->
+          <h1 class="text-2xl font-display font-extrabold tracking-wide flex items-center gap-1 bg-gradient-to-r from-amber-950 via-amber-900 to-[#9F7323] bg-clip-text text-transparent" id="profile-name">
+            Ailson Lino
+          </h1>
+          
+          <div class="flex items-center mt-1.5 mb-3.5">
+            <span class="text-[#9F7323] text-[10px] font-mono tracking-[0.2em] font-bold uppercase py-0.5 px-3 bg-[#D2A03E]/10 rounded-full border border-[#D2A03E]/20">
+              Consórcio de Automóveis
+            </span>
+          </div>
+
+          <p class="text-gray-600 text-xs md:text-[13px] font-light leading-relaxed max-w-[320px] px-1" id="profile-statement">
+            Conquiste seu carro <span class="font-semibold text-gray-900">novo ou seminovo</span> sem juros abusivos. Melhores parcelas e planejamento de <span class="font-semibold text-[#9F7323]">contemplação estratégica</span> acelerada.
+          </p>
+        </section>
+
+        <!-- THEMED TABS CONTROLS SWITCHER -->
+        <nav class="w-full grid grid-cols-4 gap-0.5 bg-[#F1F3F6]/90 p-1 rounded-xl mb-6 border border-[#D2A03E]/15" id="tab-nav">
+          <button
+            id="tab-btn-geral"
+            onclick="switchTab('geral')"
+            class="py-2 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all cursor-pointer text-center bg-white border border-[#D2A03E]/30 text-[#9F7323] shadow-xs"
+          >
+            Contato
+          </button>
+          <button
+            id="tab-btn-servicos"
+            onclick="switchTab('servicos')"
+            class="py-2 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all cursor-pointer text-center text-gray-500 hover:text-gray-800 hover:bg-gray-50/55"
+          >
+            Serviços
+          </button>
+          <button
+            id="tab-btn-calculadora"
+            onclick="switchTab('calculadora')"
+            class="py-2 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all cursor-pointer text-center text-gray-500 hover:text-gray-800 hover:bg-gray-50/55"
+          >
+            Simulador
+          </button>
+          <button
+            id="tab-btn-contato"
+            onclick="switchTab('contato')"
+            class="py-2 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all cursor-pointer text-center text-gray-500 hover:text-gray-800 hover:bg-gray-50/55"
+          >
+            Conectar
+          </button>
+        </nav>
+
+        <!-- SCENE CONTENT AREA -->
+        <div class="w-full flex-1 min-h-[300px]" id="tab-content-area">
+          
+          <!-- TAB-A: GENERAL INFO -->
+          <div id="pane-geral" class="tab-pane active fade-in flex flex-col w-full">
+            <button 
+              onclick="triggerVCardDownload()" 
+              class="w-full luxury-primary-btn text-white rounded-xl py-4 flex justify-center items-center gap-2.5 font-bold tracking-wider uppercase text-xs mb-5 cursor-pointer relative overflow-hidden transition-all"
+              title="Salvar Contato diretamente na agenda"
+            >
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>Salvar na Agenda</span>
+            </button>
+
+            <!-- Quick connect buttons -->
+            <div class="grid grid-cols-2 gap-2 w-full mb-6" id="quick-links-grid">
+              <!-- WhatsApp Connection -->
+              <a 
+                href="https://wa.me/557199850986?text=Ol%C3%A1%20Ailson%20Lino%2C%20acessei%20seu%20cart%C3%A3o%20digital%20e%20gostaria%20de%20simular%20um%20cons%C3%B3rcio%20de%20carro." 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="luxury-glass-btn flex flex-col items-center justify-center p-4 rounded-xl text-gray-800 hover:text-[#9F7323] group relative overflow-hidden"
+              >
+                <span class="absolute inset-x-0 bottom-0 h-[3px] bg-[#E5B24E] opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                <i data-lucide="message-square" class="w-5 h-5 mb-2 text-[#D2A03E] group-hover:scale-110 transition-transform"></i>
+                <span class="text-[11px] font-semibold">WhatsApp</span>
+              </a>
+
+              <!-- Email Connection -->
+              <a 
+                href="mailto:carroseconsorcios@gmail.com" 
+                class="luxury-glass-btn flex flex-col items-center justify-center p-4 rounded-xl text-gray-800 hover:text-[#9F7323] group relative overflow-hidden"
+              >
+                <span class="absolute inset-x-0 bottom-0 h-[3px] bg-[#E5B24E] opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                <i data-lucide="mail" class="w-5 h-5 mb-2 text-[#D2A03E] group-hover:scale-110 transition-transform"></i>
+                <span class="text-[11px] font-semibold">E-mail</span>
+              </a>
+
+              <!-- Site Redirect -->
+              <a 
+                href="https://www.carroseconsorcios.com.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="luxury-glass-btn flex flex-col items-center justify-center p-4 rounded-xl text-gray-800 hover:text-[#9F7323] group relative overflow-hidden"
+              >
+                <span class="absolute inset-x-0 bottom-0 h-[3px] bg-[#E5B24E] opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                <i data-lucide="globe" class="w-5 h-5 mb-2 text-[#D2A03E] group-hover:scale-110 transition-transform"></i>
+                <span class="text-[11px] font-semibold">Site</span>
+              </a>
+
+              <!-- Location Info -->
+              <a 
+                href="https://maps.app.goo.gl/n8zy8s6VmH3vz3G18" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="luxury-glass-btn flex flex-col items-center justify-center p-4 rounded-xl text-gray-800 hover:text-[#9F7323] group relative overflow-hidden"
+              >
+                <span class="absolute inset-x-0 bottom-0 h-[3px] bg-[#E5B24E] opacity-0 group-hover:opacity-100 transition-opacity"></span>
+                <i data-lucide="map-pin" class="w-5 h-5 mb-2 text-[#D2A03E] group-hover:scale-110 transition-transform"></i>
+                <span class="text-[11px] font-semibold text-center leading-tight">Atendimento</span>
+              </a>
+            </div>
+
+            <!-- Immediate general simulation calculator CTA with RED background -->
+            <button 
+              onclick="switchTab('calculadora')"
+              class="w-full bg-[#E53E3E] hover:bg-red-700 hover:scale-[1.01] text-white shadow-md hover:shadow-lg transition-all rounded-xl py-4 px-4 flex justify-center items-center gap-2 font-bold tracking-wider uppercase text-xs cursor-pointer mt-5 text-center"
+              id="whatsapp-cta-btn"
+            >
+              <i data-lucide="calculator" class="w-4 h-4 text-white animate-pulse shrink-0"></i>
+              <span>Utilize a nossa calculadora de consórcio</span>
+            </button>
+          </div>
+
+          <!-- TAB-B: THEMED ACCORDION SOLUTIONS FOR CONSÓRCIO -->
+          <div id="pane-servicos" class="tab-pane fade-in flex flex-col w-full space-y-2.5">
+            <div class="flex items-center justify-between pb-2 mb-1 border-b border-gray-200">
+              <h3 class="text-amber-950 font-display text-sm font-semibold flex items-center gap-1.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-[#D2A03E]"></i>
+                <span class="text-[10px] uppercase font-sans font-light tracking-[0.2em] text-gray-600 ml-0.5">Segmentos</span>
+              </h3>
+              <span class="text-[9px] font-mono text-[#9F7323] opacity-75">Selecione para ver</span>
+            </div>
+
+            <!-- Accordion item 1 -->
+            <div class="rounded-xl border transition-all overflow-hidden border-gray-200 hover:border-[#D2A03E]/30 bg-white" id="service-carros">
+              <button onclick="toggleService('carros')" class="w-full text-left p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-[#F1F3F6] text-[#D2A03E] border border-[#D2A03E]/15 shrink-0">
+                    <i data-lucide="car" class="w-4 h-4"></i>
+                  </div>
+                  <div class="leading-tight">
+                    <h4 class="text-[13px] font-semibold text-amber-955">Carros Novos & Seminovos</h4>
+                    <p class="text-[10px] text-gray-500 line-clamp-1">Conquiste qualquer marca ou modelo nacional ou importado.</p>
+                  </div>
+                </div>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 chevron-icon"></i>
+              </button>
+              <div class="expanded-content px-3.5 pb-3.5 pt-1 border-t border-gray-100 hidden fade-in">
+                <p class="text-[11px] text-gray-700 leading-relaxed font-light">
+                  Seja esportivo, SUV familiar, compacto ou de alta performance. Adquira de qualquer concessionária nacional sem taxa de juros bancários exorbitantes. Planeje a parcela perfeita que cabe no seu fluxo financeiro real.
+                </p>
+                <button onclick="selectServiceAndNavigate('Automóveis Novos & Seminovos')" class="mt-2.5 text-[10px] font-bold text-[#9F7323] hover:text-[#D2A03E] flex items-center gap-1 uppercase tracking-wider">
+                  <span>Simular este plano</span> 
+                  <i data-lucide="arrow-right" class="w-2.5 h-2.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Accordion item 2 -->
+            <div class="rounded-xl border transition-all overflow-hidden border-gray-200 hover:border-[#D2A03E]/30 bg-white" id="service-pesados">
+              <button onclick="toggleService('pesados')" class="w-full text-left p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-[#F1F3F6] text-[#D2A03E] border border-[#D2A03E]/15 shrink-0">
+                    <i data-lucide="trending-up" class="w-4 h-4"></i>
+                  </div>
+                  <div class="leading-tight">
+                    <h4 class="text-[13px] font-semibold text-amber-955">Caminhões, Vans & Frotas</h4>
+                    <p class="text-[10px] text-gray-500 line-clamp-1">Renovação e ampliação de frotas comerciais com baixo custo.</p>
+                  </div>
+                </div>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 chevron-icon"></i>
+              </button>
+              <div class="expanded-content px-3.5 pb-3.5 pt-1 border-t border-gray-100 hidden fade-in">
+                <p class="text-[11px] text-gray-700 leading-relaxed font-light">
+                  Excelente escolha para investidores e donos de frotas corporativas. Utilize as menores taxas de administração do mercado nacional para adquirir frotas pesadas, vans, ônibus ou tratores sem comprometer o fluxo de caixa.
+                </p>
+                <button onclick="selectServiceAndNavigate('Caminhões & Frotas Comerciais')" class="mt-2.5 text-[10px] font-bold text-[#9F7323] hover:text-[#D2A03E] flex items-center gap-1 uppercase tracking-wider">
+                  <span>Simular este plano</span> 
+                  <i data-lucide="arrow-right" class="w-2.5 h-2.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Accordion item 3 -->
+            <div class="rounded-xl border transition-all overflow-hidden border-gray-200 hover:border-[#D2A03E]/30 bg-white" id="service-contemplacao">
+              <button onclick="toggleService('contemplacao')" class="w-full text-left p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-[#F1F3F6] text-[#D2A03E] border border-[#D2A03E]/15 shrink-0">
+                    <i data-lucide="zap" class="w-4 h-4"></i>
+                  </div>
+                  <div class="leading-tight">
+                    <h4 class="text-[13px] font-semibold text-amber-955">Planejamento de Contemplação</h4>
+                    <p class="text-[10px] text-gray-500 line-clamp-1">Estudos analíticos baseados em lances para entrega ágil.</p>
+                  </div>
+                </div>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 chevron-icon"></i>
+              </button>
+              <div class="expanded-content px-3.5 pb-3.5 pt-1 border-t border-gray-100 hidden fade-in">
+                <p class="text-[11px] text-gray-700 leading-relaxed font-light">
+                  Consultoria dedicada no estudo do histórico do seu grupo de consórcio. Auxiliamos na modelagem estratégica de lances calculados (fixo, embutido ou livre) para antecipar ao máximo a conquista do seu bem planejado.
+                </p>
+                <button onclick="selectServiceAndNavigate('Contemplação Ágil (Lances)')" class="mt-2.5 text-[10px] font-bold text-[#9F7323] hover:text-[#D2A03E] flex items-center gap-1 uppercase tracking-wider">
+                  <span>Simular este plano</span> 
+                  <i data-lucide="arrow-right" class="w-2.5 h-2.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Accordion item 4 -->
+            <div class="rounded-xl border transition-all overflow-hidden border-gray-200 hover:border-[#D2A03E]/30 bg-white" id="service-investimento">
+              <button onclick="toggleService('investimento')" class="w-full text-left p-3.5 flex items-center justify-between gap-3 cursor-pointer">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-[#F1F3F6] text-[#D2A03E] border border-[#D2A03E]/15 shrink-0">
+                    <i data-lucide="trending-up" class="w-4 h-4"></i>
+                  </div>
+                  <div class="leading-tight">
+                    <h4 class="text-[13px] font-semibold text-amber-955">Consórcio & Alavancagem Patrimonial</h4>
+                    <p class="text-[10px] text-gray-500 line-clamp-1">Excelente escolha para investidores focados em geração de renda rápida.</p>
+                  </div>
+                </div>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 chevron-icon"></i>
+              </button>
+              <div class="expanded-content px-3.5 pb-3.5 pt-1 border-t border-gray-100 hidden fade-in">
+                <p class="text-[11px] text-gray-700 leading-relaxed font-light">
+                  Amplie seu patrimônio e gere renda passiva de forma estruturada e livre de juros abusivos. Utilize cartas estratégicas de consórcio para aquisição de bens geradores de dividendos, alavancagem de capital e desenvolvimento de novos negócios de alta rentabilidade.
+                </p>
+                <button onclick="selectServiceAndNavigate('Consórcio & Alavancagem Patrimonial (Investimentos)')" class="mt-2.5 text-[10px] font-bold text-[#9F7323] hover:text-[#D2A03E] flex items-center gap-1 uppercase tracking-wider">
+                  <span>Simular este plano</span> 
+                  <i data-lucide="arrow-right" class="w-2.5 h-2.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB-C: SIMULATOR (CALCULADORA) -->
+          <div id="pane-calculadora" class="tab-pane fade-in flex flex-col w-full text-gray-800">
+            <div class="flex items-center gap-2 pb-1.5 border-b border-gray-200 mb-3">
+              <i data-lucide="calculator" class="w-4 h-4 text-[#9F7323]"></i>
+              <h3 class="text-amber-950 font-display text-sm font-semibold">Consultor Inteligente de Economia</h3>
+            </div>
+
+            <p class="text-[11px] text-gray-600 leading-relaxed mb-4">
+              Compare os custos reais entre o nosso planejamento de contemplação e o financiamento bancário médio de mercado.
+            </p>
+
+            <!-- Inputs controls -->
+            <div class="space-y-4 bg-gray-50/50 p-4 rounded-xl border border-gray-100 mb-4" id="calculator-inputs">
+              <!-- Credit Value Slider -->
+              <div class="space-y-1">
+                <div class="flex justify-between items-center text-[11px] font-semibold text-gray-700">
+                  <span>VALOR DO VEÍCULO / CRÉDITO</span>
+                  <span id="label-credit-val" class="text-[#9F7323] font-mono font-bold text-xs">
+                    R$ 80.000
+                  </span>
+                </div>
+                <input 
+                  type="range" 
+                  min="30000" 
+                  max="250000" 
+                  step="5000"
+                  value="80000"
+                  id="calc-credit-slider"
+                  class="w-full h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#D2A03E]"
+                  oninput="updateCalculatorValues()"
+                />
+                <div class="flex justify-between text-[9px] text-gray-400 font-mono">
+                  <span>R$ 30 mil</span>
+                  <span>R$ 140 mil</span>
+                  <span>R$ 250 mil</span>
+                </div>
+              </div>
+
+              <!-- Term Select & Down Payment grid -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="space-y-1">
+                  <label class="block text-[10px] font-semibold text-gray-600 uppercase tracking-wider">
+                    PRAZO TOTAL
+                  </label>
+                  <select 
+                    id="calc-term-select"
+                    onchange="updateCalculatorValues()"
+                    class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs text-gray-800 font-semibold focus:outline-none focus:border-[#D2A03E]/60 transition-colors cursor-pointer"
+                  >
+                    <option value="36">36 Meses (3 anos)</option>
+                    <option value="48">48 Meses (4 anos)</option>
+                    <option value="60" selected>60 Meses (5 anos)</option>
+                    <option value="72">72 Meses (6 anos)</option>
+                    <option value="84">84 Meses (7 anos)</option>
+                    <option value="100">100 Meses (8 anos)</option>
+                  </select>
+                </div>
+
+                <div class="space-y-1">
+                  <label class="block text-[10px] font-semibold text-gray-600 uppercase tracking-wider">
+                    LANCE / ENTRADA
+                  </label>
+                  <input 
+                    type="text"
+                    id="calc-downpayment-input"
+                    placeholder="Ex: R$ 15.000"
+                    oninput="handleNumericDownpayment(this)"
+                    class="w-full bg-white border border-gray-200 rounded-lg px-2.5 py-1.5 text-xs text-gray-800 font-mono focus:outline-none focus:border-[#D2A03E]/60 transition-colors"
+                  />
+                </div>
+              </div>
+
+              <!-- Advisory feedback note -->
+              <div class="bg-amber-50/60 p-2.5 rounded-lg border border-[#D2A03E]/15 flex gap-2 items-start text-[10px] text-amber-950 leading-relaxed">
+                <i data-lucide="info" class="w-3.5 h-3.5 text-[#9F7323] shrink-0 mt-0.5"></i>
+                <span id="calc-feedback-msg">Ótima escolha para começar do zero! No consórcio você não precisa de entrada obrigatória para adquirir o veículo desejado de forma planejada.</span>
+              </div>
+            </div>
+
+            <!-- Comparative Cards side by side -->
+            <div class="grid grid-cols-2 gap-2.5 mb-4" id="calculator-results">
+              <!-- Consórcio column -->
+              <div class="border border-[#D2A03E]/30 rounded-xl p-3 bg-gradient-to-b from-amber-50/10 to-amber-100/5 relative overflow-hidden flex flex-col justify-between">
+                <div class="absolute top-0 right-0 bg-[#D2A03E] text-white text-[8px] font-bold px-2 py-0.5 rounded-bl-lg uppercase tracking-wider">
+                  Recomendado
+                </div>
+                <div>
+                  <span class="text-[9px] font-mono font-bold text-amber-900 tracking-wider block mb-0.5">CONSÓRCIO AILSON</span>
+                  <div class="text-[11px] text-gray-500">Parcela Mensal:</div>
+                  <div id="result-consorcio-monthly" class="text-base font-bold text-amber-955 font-mono mb-2">
+                    R$ 1.560,00
+                  </div>
+                </div>
+                
+                <div class="space-y-1.5 pt-2 border-t border-gray-100 text-[10px] text-gray-600">
+                  <div class="flex justify-between">
+                    <span>Taxa Total:</span>
+                    <span class="font-semibold text-gray-800">17% período</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Sem Juros:</span>
+                    <span class="font-semibold text-green-600">0,0% a.m.</span>
+                  </div>
+                  <div class="flex justify-between border-t border-dashed border-gray-200 pt-1 mt-1">
+                    <span>Total Pago:</span>
+                    <span id="result-consorcio-total" class="font-semibold text-amber-950">R$ 93.600</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Financing column -->
+              <div class="border border-gray-200 rounded-xl p-3 bg-gray-55/20 flex flex-col justify-between">
+                <div>
+                  <span class="text-[9px] font-mono font-bold text-gray-500 tracking-wider block mb-0.5">FINANCIAMENTO</span>
+                  <div class="text-[11px] text-gray-500">Parcela Mensal:</div>
+                  <div id="result-financing-monthly" class="text-base font-bold text-gray-700 font-mono mb-2">
+                    R$ 2.215,30
+                  </div>
+                </div>
+                
+                <div class="space-y-1.5 pt-2 border-t border-gray-100 text-[10px] text-gray-600">
+                  <div class="flex justify-between">
+                    <span>Juros Médio:</span>
+                    <span class="font-semibold text-red-500">1.83% a.m.</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Taxa Anual:</span>
+                    <span class="font-semibold text-gray-800">~24,3% a.a.</span>
+                  </div>
+                  <div class="flex justify-between border-t border-dashed border-gray-200 pt-1 mt-1">
+                    <span>Total Pago:</span>
+                    <span id="result-financing-total" class="font-semibold text-gray-800">R$ 132.918</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Savings Accent banner -->
+            <div id="savings-banner" class="bg-emerald-50 rounded-xl p-3 border border-emerald-200 flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center">
+                  <i data-lucide="trending-down" class="w-4 h-4 text-emerald-600"></i>
+                </div>
+                <div class="leading-tight">
+                  <div class="text-[10px] text-emerald-800 font-bold uppercase tracking-wider">Economia Estimada</div>
+                  <div class="text-[11px] text-emerald-700">Ao planejar com o consórcio em vez do banco</div>
+                </div>
+              </div>
+              <div class="text-right">
+                <span id="result-savings-val" class="text-sm font-black text-emerald-700 font-mono">
+                  R$ 39.318
+                </span>
+              </div>
+            </div>
+
+            <!-- Real consultation action -->
+            <div class="space-y-2 mt-1">
+              <button 
+                onclick="handleCalculatorSubmit()"
+                class="w-full bg-[#E53E3E] hover:bg-red-700 text-white rounded-xl py-3.5 flex justify-center items-center gap-2 font-bold tracking-wide text-xs uppercase cursor-pointer shadow-md transition-all duration-200 hover:shadow-lg active:scale-[0.98]"
+              >
+                <span>Garantir esta Contemplação</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+              
+              <!-- official disclaimer info block -->
+              <div class="flex gap-1.5 items-start bg-gray-50 p-2.5 rounded-lg border border-gray-150 text-[9px] text-gray-400 leading-normal font-sans">
+                <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-gray-400 shrink-0 mt-0.5"></i>
+                <span>
+                  <strong>Informações de Referência Oficial:</strong> O comparativo utiliza as regras reguladoras de consórcio pelo BACEN. A taxa média de juros de mercado para financiamentos de veículos de 1.83% a.m. é baseada no relatório estatístico de crédito do Banco Central do Brasil (BCB) atualizado. Resultados obtidos simulam cenários exatos para evitar discrepâncias publicitárias.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB-D: CONNECT (CONECTAR LEAD FORM) -->
+          <div id="pane-contato" class="tab-pane fade-in flex flex-col w-full">
+            <div class="flex items-center justify-between pb-2 mb-3 border-b border-gray-200">
+              <h3 class="text-amber-950 font-display text-sm font-semibold">Simular Consultoria</h3>
+              <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#D2A03E]"></i>
+            </div>
+
+            <!-- Success Alert (initially hidden) -->
+            <div 
+              id="form-success-alert"
+              class="flex flex-col items-center text-center py-8 px-4 bg-emerald-50 border border-emerald-200 rounded-xl fade-in hidden"
+            >
+              <i data-lucide="check" class="w-12 h-12 text-[#25D366] mb-3 animate-bounce"></i>
+              <h4 class="text-emerald-950 font-display text-base font-bold mb-1">Solicitado com Sucesso!</h4>
+              <p class="text-emerald-800 text-[11px] leading-relaxed">
+                Seus dados foram organizados e um canal direto de atendimento foi aberto no WhatsApp.
+              </p>
+            </div>
+
+            <!-- Lead Form -->
+            <form id="lead-form" onsubmit="handleFormSubmission(event)" class="space-y-3">
+              <div>
+                <label class="block text-[10px] font-semibold text-gray-600 uppercase tracking-wider mb-1">
+                  Seu Nome <span class="text-red-500">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="form-name"
+                  required 
+                  placeholder="Ex: Adriano Silva"
+                  class="w-full bg-[#F7F8FA] border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-800 focus:outline-none focus:border-[#D2A03E]/60 transition-colors"
+                />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-semibold text-gray-600 uppercase tracking-wider mb-1">
+                    Profissão / Cargo
+                  </label>
+                  <input 
+                    type="text" 
+                    id="form-company"
+                    placeholder="Ex: Engenheiro"
+                    class="w-full bg-[#F7F8FA] border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-800 focus:outline-none focus:border-[#D2A03E]/60 transition-colors"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-gray-600 uppercase tracking-wider mb-1">
+                    Seu E-mail
+                  </label>
+                  <input 
+                    type="email" 
+                    id="form-email"
+                    placeholder="Ex: seu@email.com"
+                    class="w-full bg-[#F7F8FA] border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-800 focus:outline-none focus:border-[#D2A03E]/60 transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-semibold text-gray-600 uppercase tracking-wider mb-1">
+                  Plano de Interesse
+                </label>
+                <select 
+                  id="form-service"
+                  class="w-full bg-[#F7F8FA] border border-gray-200 rounded-lg px-3 py-2 text-xs text-gray-800 focus:outline-none focus:border-[#D2A03E]/60 transition-colors cursor-pointer"
+                >
+                  <option value="Consórcio de Carros (Novos & Seminovos)">Automóveis Novos & Seminovos</option>
+                  <option value="Consórcio de Caminhões, Vans & Frotas">Caminhões & Frotas Comerciais</option>
+                  <option value="Planejamento de Contemplação Rápida">Contemplação Ágil (Lances)</option>
+                  <option value="Consórcio & Alavancagem Patrimonial">Consórcio & Alavancagem Patrimonial (Investimentos)</option>
+                  <option value="Dúvidas Gerais / Outros Temas">Falar com Consultor</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-semibold text-gray-600 uppercase tracking-wider mb-1">
+                  Mensagem Adicional
+                </label>
+                <textarea 
+                  id="form-message"
+                  rows="2"
+                  placeholder="Ex: Gostaria de simular parcelas para um veículo seminovo de R$ 80.000."
+                  class="w-full bg-[#F7F8FA] border border-gray-200 rounded-lg p-2 text-xs text-gray-800 focus:outline-none focus:border-[#D2A03E]/60 transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <button 
+                type="submit" 
+                class="w-full bg-[#E53E3E] hover:bg-red-700 text-white rounded-xl py-3.5 flex justify-center items-center gap-2 font-bold tracking-wide text-xs uppercase cursor-pointer shadow-md transition-all duration-200 hover:shadow-lg active:scale-[0.98]"
+              >
+                <span>Simular via WhatsApp</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </form>
+          </div>
+          
+        </div>
+
+        <!-- FOOTER SOCIAL CHANNELS -->
+        <footer class="w-full flex flex-col items-center gap-3 border-t border-[#D2A03E]/20 pt-5 mt-6" id="footer-area">
+          <div class="flex items-center gap-4">
+            <!-- Instagram Link -->
+            <a 
+              href="https://www.instagram.com/ailsonlino/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="w-10 h-10 rounded-full bg-red-50 border border-red-200 flex items-center justify-center text-[#E53E3E] hover:bg-[#E53E3E] hover:text-white hover:scale-110 transition-all duration-200 shadow-sm"
+              title="Acompanhe no Instagram"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+
+            <!-- YouTube Link -->
+            <a 
+              href="https://www.youtube.com/@ailsonlino1474" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="w-10 h-10 rounded-full bg-red-50 border border-red-200 flex items-center justify-center text-[#E53E3E] hover:bg-[#E53E3E] hover:text-white hover:scale-110 transition-all duration-200 shadow-sm"
+              title="Acompanhe no YouTube"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="currentColor"></polygon>
+              </svg>
+            </a>
+          </div>
+
+          <div class="flex flex-col items-center">
+            <span class="text-[9px] font-mono tracking-widest text-[#9F7323] uppercase font-bold">Ailson Lino</span>
+            <span class="text-[8px] text-gray-400 mt-0.5">Especialista Credenciado em Consórcios</span>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      // Global States
+      let activeTab = 'geral';
+      let copied = false;
+      let qrCopied = false;
+      let showQr = false;
+      const currentUrl = window.location.href.includes('about:blank') || !window.location.href ? 'https://www.ailsonlino.com.br' : window.location.href;
+      
+      // Initialize Lucide Icons & Setup Current URL QR Code img
+      document.addEventListener("DOMContentLoaded", function() {
+        lucide.createIcons();
+        document.getElementById('qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentUrl)}&color=090a0f`;
+        
+        // QR dropdown button toggle
+        document.getElementById('qr-toggle-btn').addEventListener('click', function() {
+          showQr = !showQr;
+          const panel = document.getElementById('qr-panel');
+          if (showQr) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+
+        // Copy button
+        document.getElementById('copy-link-btn').addEventListener('click', function() {
+          if (copied) return;
+          navigator.clipboard.writeText(currentUrl);
+          
+          const toast = document.getElementById('copied-toast');
+          const icon = document.getElementById('copy-icon');
+          
+          toast.classList.remove('opacity-0', 'scale-95', 'translate-y-2');
+          toast.classList.add('opacity-100', 'scale-100', 'translate-y-0');
+          icon.setAttribute('data-lucide', 'check');
+          icon.classList.remove('text-[#D2A03E]');
+          icon.classList.add('text-[#25D366]');
+          lucide.createIcons();
+          
+          copied = true;
+          setTimeout(() => {
+            toast.classList.add('opacity-0', 'scale-95', 'translate-y-2');
+            toast.classList.remove('opacity-100', 'scale-100', 'translate-y-0');
+            icon.setAttribute('data-lucide', 'share-2');
+            icon.classList.remove('text-[#25D366]');
+            icon.classList.add('text-[#D2A03E]');
+            lucide.createIcons();
+            copied = false;
+          }, 2500);
+        });
+
+        // QR close and QR copy
+        document.getElementById('qr-close-btn').addEventListener('click', function() {
+          showQr = false;
+          document.getElementById('qr-panel').classList.add('hidden');
+        });
+
+        document.getElementById('qr-copy-btn').addEventListener('click', function() {
+          if (qrCopied) return;
+          navigator.clipboard.writeText(currentUrl);
+          qrCopied = true;
+          document.getElementById('qr-copy-text').textContent = 'Copiado!';
+          setTimeout(() => {
+            document.getElementById('qr-copy-text').textContent = 'Copiar URL';
+            qrCopied = false;
+          }, 2500);
+        });
+
+        // Run initial calculation to update range outputs
+        updateCalculatorValues();
+      });
+
+      // Switch Tab
+      function switchTab(tabId) {
+        // Deactivate current tab button and pane
+        const buttons = ['geral', 'servicos', 'calculadora', 'contato'];
+        buttons.forEach(btn => {
+          const buttonEl = document.getElementById(`tab-btn-${btn}`);
+          const paneEl = document.getElementById(`pane-${btn}`);
+          
+          buttonEl.className = "py-2 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all cursor-pointer text-center text-gray-500 hover:text-gray-800 hover:bg-gray-50/55";
+          paneEl.classList.remove('active');
+        });
+
+        // Activate specified layout
+        const targetButton = document.getElementById(`tab-btn-${tabId}`);
+        const targetPane = document.getElementById(`pane-${tabId}`);
+        
+        targetButton.className = "py-2 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all cursor-pointer text-center bg-white border border-[#D2A03E]/30 text-[#9F7323] shadow-xs";
+        targetPane.classList.add('active');
+        
+        activeTab = tabId;
+        lucide.createIcons();
+      }
+
+      // VCard generator and downloader
+      function triggerVCardDownload() {
+        const vcardData = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'N:Lino;Ailson;;;',
+          'FN:Ailson Lino',
+          'ORG:Ailson Lino - Consórcio de Automóveis',
+          'TITLE:Especialista em Consórcios & Planejamento Veicular',
+          'TEL;TYPE=CELL;TYPE=PREF;TYPE=VOICE:+557199850986',
+          'EMAIL;TYPE=PREF,INTERNET:carroseconsorcios@gmail.com',
+          'URL:https://www.ailsonlino.com.br',
+          'X-SOCIALPROFILE;type=instagram:https://www.instagram.com/ailsonlino/',
+          'NOTE:Conquiste seu carro novo ou seminovo com taxas justas e sem juros. Consultoria personalizada para parcelas ideais e contemplação ágil.',
+          'END:VCARD'
+        ].join('\r\n');
+        
+        const blob = new Blob([vcardData], { type: 'text/vcard;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        
+        const link = document.createElement('a');
+        link.href = url;
+        link.setAttribute('download', 'Ailson_Lino_Consorcio.vcf');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      // Accordion show / hide
+      function toggleService(id) {
+        const services = ['carros', 'pesados', 'contemplacao', 'investimento'];
+        services.forEach(srvId => {
+          const srvEl = document.getElementById(`service-${srvId}`);
+          const contentEl = srvEl.querySelector('.expanded-content');
+          const chevron = srvEl.querySelector('.chevron-icon');
+          
+          if (srvId === id && contentEl.classList.contains('hidden')) {
+            // Expand
+            contentEl.classList.remove('hidden');
+            srvEl.className = "rounded-xl border transition-all overflow-hidden border-[#D2A03E]/50 bg-amber-50/30 shadow-xs";
+            chevron.setAttribute('data-lucide', 'chevron-up');
+          } else {
+            // Hide
+            contentEl.classList.add('hidden');
+            srvEl.className = "rounded-xl border transition-all overflow-hidden border-gray-200 hover:border-[#D2A03E]/30 bg-white";
+            chevron.setAttribute('data-lucide', 'chevron-down');
+          }
+        });
+        lucide.createIcons();
+      }
+
+      function selectServiceAndNavigate(title) {
+        const select = document.getElementById('form-service');
+        select.value = title;
+        switchTab('contato');
+      }
+
+      // Numeric format helper
+      function handleNumericDownpayment(input) {
+        let value = input.value.replace(/\D/g, '');
+        if (value === '') {
+          input.value = '';
+          updateCalculatorValues();
+          return;
+        }
+        let numeric = Number(value);
+        let creditValue = Number(document.getElementById('calc-credit-slider').value);
+        if (numeric > creditValue) {
+          numeric = creditValue;
+        }
+        input.value = numeric;
+        updateCalculatorValues();
+      }
+
+      // Format currency
+      function formatBRL(value) {
+        return value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      // Calculate logic
+      function updateCalculatorValues() {
+        const creditValue = Number(document.getElementById('calc-credit-slider').value);
+        const term = Number(document.getElementById('calc-term-select').value);
+        const rawDown = document.getElementById('calc-downpayment-input').value;
+        const downPayment = rawDown === '' ? 0 : Number(rawDown);
+
+        // Update Slider label
+        document.getElementById('label-credit-val').textContent = 'R$ ' + creditValue.toLocaleString('pt-BR');
+
+        // 1. Consórcio calculation
+        const totalFeesRate = 17.0; // 15% Admin Fee + 2% Reserve
+        const totalConsorcioCost = creditValue * 1.17;
+        const consorcioMonthly = totalConsorcioCost / term;
+
+        document.getElementById('result-consorcio-monthly').textContent = 'R$ ' + formatBRL(consorcioMonthly);
+        document.getElementById('result-consorcio-total').textContent = 'R$ ' + totalConsorcioCost.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+
+        // 2. Financing calculation (Price table)
+        const financedBase = Math.max(0, creditValue - downPayment);
+        let financingMonthly = 0;
+        let financingTotal = downPayment;
+
+        if (financedBase > 0) {
+          const i = 1.83 / 100; // 1.83% a.m.
+          const n = term;
+          const compoundFactor = Math.pow(1 + i, n);
+          financingMonthly = financedBase * (i * compoundFactor) / (compoundFactor - 1);
+          financingTotal = (financingMonthly * n) + downPayment;
+        }
+
+        document.getElementById('result-financing-monthly').textContent = 'R$ ' + formatBRL(financingMonthly);
+        document.getElementById('result-financing-total').textContent = 'R$ ' + financingTotal.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+
+        // 3. Savings calculations
+        const savings = Math.max(0, financingTotal - totalConsorcioCost);
+        const savingsBanner = document.getElementById('savings-banner');
+        
+        if (savings > 0) {
+          savingsBanner.classList.remove('hidden');
+          document.getElementById('result-savings-val').textContent = 'R$ ' + savings.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+        } else {
+          savingsBanner.classList.add('hidden');
+        }
+
+        // 4. Feedback messages
+        const calcFeedback = document.getElementById('calc-feedback-msg');
+        const lancePercent = creditValue > 0 ? (downPayment / creditValue) * 100 : 0;
+        if (downPayment === 0) {
+          calcFeedback.textContent = "Ótima escolha para começar do zero! No consórcio você não precisa de entrada obrigatória para adquirir o veículo desejado de forma planejada.";
+        } else if (lancePercent >= 30) {
+          calcFeedback.textContent = `Sensacional! Com ${lancePercent.toFixed(0)}% de lance (R$ ${downPayment.toLocaleString('pt-BR')}), você se enquadra em excelentes faixas de contemplação rápida em nossos grupos estratégicos!`;
+        } else {
+          calcFeedback.textContent = `Bom planejamento! Seu lance de R$ ${downPayment.toLocaleString('pt-BR')} representa ${lancePercent.toFixed(0)}% do crédito e aumenta significativamente suas chances de contemplação rápida.`;
+        }
+      }
+
+      // Submit from calculator directly to WhatsApp contact message
+      function handleCalculatorSubmit() {
+        const creditValue = Number(document.getElementById('calc-credit-slider').value);
+        const term = Number(document.getElementById('calc-term-select').value);
+        const rawDown = document.getElementById('calc-downpayment-input').value;
+        const downPayment = rawDown === '' ? 0 : Number(rawDown);
+
+        const message = `Olá Ailson! Realizei uma simulação no simulador dinâmico do seu cartão para uma carta de R$ ${creditValue.toLocaleString('pt-BR')} em ${term} meses (Disponível para lances: R$ ${downPayment.toLocaleString('pt-BR')}). Gostaria de obter uma consultoria estratégica personalizada.`;
+        
+        // Open WhatsApp link
+        const whatsappUrl = `https://wa.me/557199850986?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
+      }
+
+      // Handle standard Contact form submission
+      function handleFormSubmission(event) {
+        event.preventDefault();
+        
+        const formName = document.getElementById('form-name').value;
+        const formCompany = document.getElementById('form-company').value;
+        const formEmail = document.getElementById('form-email').value;
+        const formService = document.getElementById('form-service').value;
+        const formMessage = document.getElementById('form-message').value;
+
+        const companyText = formCompany ? formCompany : 'Não informado';
+        const emailText = formEmail ? formEmail : 'Não informado';
+        const messageText = formMessage ? formMessage : 'Sem mensagem adicional.';
+
+        const baseMessageText = `Olá Ailson Lino, acessei seu cartão digital e gostaria de solicitar uma consulta.\n\n*Dados de contato:*\n• *Nome:* ${formName}\n• *Profissão / Empresa:* ${companyText}\n• *E-mail:* ${emailText}\n• *Interesse em:* ${formService}\n\n*Mensagem:* ${messageText}`;
+        
+        const whatsappUrl = `https://wa.me/557199850986?text=${encodeURIComponent(baseMessageText)}`;
+        window.open(whatsappUrl, '_blank');
+
+        // Hide form and show success alert
+        document.getElementById('lead-form').classList.add('hidden');
+        document.getElementById('form-success-alert').classList.remove('hidden');
+      }
+    </script>
+  </body>
+</html>

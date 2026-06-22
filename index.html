@@ -541,8 +541,8 @@
                 
                 <div class="space-y-1.5 pt-2 border-t border-gray-100 text-[10px] text-gray-600">
                   <div class="flex justify-between">
-                    <span>Taxa Total:</span>
-                    <span class="font-semibold text-gray-800">17% período</span>
+                    <span>Taxa Adm.:</span>
+                    <span id="result-consorcio-taxa-mensal" class="font-semibold text-gray-800">0,25%</span>
                   </div>
                   <div class="flex justify-between">
                     <span>Sem Juros:</span>
@@ -600,13 +600,33 @@
               </div>
             </div>
 
+            <!-- Amortization Information Notice -->
+            <div class="bg-amber-50/45 border border-[#D2A03E]/20 rounded-xl p-3 text-[10px] text-gray-700 leading-normal space-y-1.5 mb-4" id="amortization-notice">
+              <div class="flex gap-1.5 items-start">
+                <i data-lucide="info" class="w-3.5 h-3.5 text-[#9F7323] shrink-0 mt-0.5"></i>
+                <p>
+                  <strong>Aviso de Amortização:</strong> Após a contemplação e quitação do lance oferecido, o valor da parcela mensal ou a quantidade total de parcelas (remanescentes) será proporcionalmente reduzida conforme seu planejamento.
+                </p>
+              </div>
+              <div class="text-right">
+                <button
+                  type="button"
+                  onclick="handleSaibaMaisAmortizacao()"
+                  class="text-[#9F7323] hover:text-[#D2A03E] font-bold uppercase tracking-wider text-[9px] cursor-pointer inline-flex items-center gap-1 hover:underline decoration-[#D2A03E] bg-transparent border-none p-0"
+                >
+                  <span>Saiba Mais</span>
+                  <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                </button>
+              </div>
+            </div>
+            
             <!-- Real consultation action -->
             <div class="space-y-2 mt-1">
               <button 
                 onclick="handleCalculatorSubmit()"
                 class="w-full bg-[#E53E3E] hover:bg-red-700 text-white rounded-xl py-3.5 flex justify-center items-center gap-2 font-bold tracking-wide text-xs uppercase cursor-pointer shadow-md transition-all duration-200 hover:shadow-lg active:scale-[0.98]"
               >
-                <span>Garantir esta Contemplação</span>
+                <span>Projeção de Contemplação</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </button>
               
@@ -851,7 +871,7 @@
           'FN:Ailson Lino',
           'ORG:Ailson Lino - Consórcio de Automóveis',
           'TITLE:Especialista em Consórcios & Planejamento Veicular',
-          'TEL;TYPE=CELL;TYPE=PREF;TYPE=VOICE:+557199850986',
+          'TEL;TYPE=CELL;TYPE=PREF;TYPE=VOICE:+5571999850986',
           'EMAIL;TYPE=PREF,INTERNET:carroseconsorcios@gmail.com',
           'URL:https://www.carroseconsorcios.com.br/',
           'X-SOCIALPROFILE;type=instagram:https://www.instagram.com/ailsonlino/',
@@ -970,6 +990,8 @@
         const totalConsorcioCost = creditValue * 1.17;
         const consorcioMonthly = (totalConsorcioCost - downPayment) / term;
 
+        const monthlyAdminRate = 15.0 / term;
+        document.getElementById('result-consorcio-taxa-mensal').textContent = monthlyAdminRate.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
         document.getElementById('result-consorcio-monthly').textContent = 'R$ ' + formatBRL(consorcioMonthly);
         document.getElementById('result-consorcio-total').textContent = 'R$ ' + totalConsorcioCost.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
 
@@ -1020,6 +1042,19 @@
         const downPayment = rawDown === '' ? 0 : Number(rawDown);
 
         const message = `Olá Ailson! Realizei uma simulação no simulador dinâmico do seu cartão para uma carta de R$ ${creditValue.toLocaleString('pt-BR')} em ${term} meses (Disponível para lances: R$ ${downPayment.toLocaleString('pt-BR')}). Gostaria de obter uma consultoria estratégica personalizada.`;
+        
+        // Open WhatsApp link
+        const whatsappUrl = `https://wa.me/557199850986?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
+      }
+
+      // Handle custom learn more amortization trigger
+      function handleSaibaMaisAmortizacao() {
+        const creditValue = Number(document.getElementById('calc-credit-slider').value);
+        const rawDown = document.getElementById('calc-downpayment-input').value;
+        const downPayment = rawDown === '' ? 0 : Number(rawDown);
+        
+        const message = `Olá Ailson! Gostaria de entender melhor como funciona a redução do valor da parcela ou a diminuição do prazo de parcelas após a contemplação através do lance de consórcio.`;
         
         // Open WhatsApp link
         const whatsappUrl = `https://wa.me/557199850986?text=${encodeURIComponent(message)}`;
